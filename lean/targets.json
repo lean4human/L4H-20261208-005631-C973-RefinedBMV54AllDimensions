@@ -24,6 +24,30 @@
           "value": "这个九因子情形考察任意有限维中非交换矩阵指数的定量迹下界。两种字母的出现次数均超过原论文定理 1 在任意维数中的已证界限，总长度也超过定理在三维中的已证界限。"
         }
       },
+      "review": {
+        "boundary_cases": "At d=0 the diagonal sums of all matrices over Fin 0 are empty, so the exponential trace and the word mean are both zero. For commuting H and K each word equals exp(5H+4K), giving equality.",
+        "correspondence": {
+          "conclusion": "The real trace of exp(5H+4K) is at most the real arithmetic mean for the 126 words. Reversal sends every word to another counted word and conjugates its trace, so the total trace is real. Taking real parts commutes with the sum and division by 126.",
+          "correspondence": "The coefficient of t⁴ in Tr(A+tB)⁹ enumerates exactly the ordered products selected by the four positions of B. Taking A=exp H and B=exp K gives the exact right side of the Lean comparison. Its left side uses the same exponent and trace as the frozen formula.",
+          "definitions": "Fin d indexes rows and columns over ℂ. NormedSpace.exp is the algebra exponential for square matrices with the L2 operator norm. Matrix.trace is the unnormalized sum of the diagonal. bmvWords prefixes true or false according to the remaining multiplicities, and bmvEval multiplies the selected matrix on the left of the tail product with identity at the empty word. bmvWordMean54 divides the sum of real trace parts by the positive real 126.",
+          "hypotheses": "The two complex matrices are arbitrary of the same size and have their own Hermitian hypotheses. The real-scalar sum 5H+4K is Hermitian, as are its exponential and the exponentials of H and K.",
+          "reviewer": "site-review-6IoEDCkGAoO5prK7lyRerhZ5x8o_r2CERx0Zv3175Pg",
+          "scope": "This is an all-finite-dimension specialization of Hägele’s general lower bound. Theorem 1 covers (5,4) in d≤2. Its any-dimension clause requires min(n,m)≤2 and its d=3 clause requires n+m≤7. Section 7(iii) lists (3,3) and (4,3) for d≥4 and the first omissions (4,4), (5,3), (3,5) for d=3. The attribution of (5,4) comes from specializing the general formula.",
+          "source_statement": "The frozen Original statement instantiates the lower inequality of equation (1) in Daniel Hägele, arXiv:2611.00129v1, §1, p. 2, at n=5 and m=4. The left side is the trace of the exponential of 5H+4K. The right side is the arithmetic mean of the traces of all ordered products with five exp H factors and four exp K factors."
+        },
+        "dependencies": "The frozen Lean proposition imports Mathlib and uses its complex matrix operations, Hermitian predicate, normed algebra exponential and trace. No mathematical inequality is a premise of the frozen statement. The independent proof candidate invokes the separately credited trureturing comparison at commit 5946c2135a8058501e3e5253290a7f766ae1443c.",
+        "domains": "Each d is a natural number and each input is a complex endomorphism of the same d-dimensional space expressed in a basis. Every positive finite matrix size has an instance using Fin d.",
+        "evidence": {
+          "audit_sha256": "f62897146d5a4d4248beda9bfd81444e6ea4e27730c78a17cfb6d7aeeacdc2d1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9b10ead439b5e88d9c46bad1dfd52543a8cdb9011cfedbe1bb6eddf45829372a"
+        },
+        "nonvacuity": "For every positive d the pair of zero Hermitian matrices is admitted and both sides equal d. The Lean quantifier also admits noncommuting Hermitian pairs, for example a real diagonal 2×2 matrix with entries 1 and 0 and the real symmetric 2×2 matrix with zero diagonal and off-diagonal entries 1.",
+        "preparer": "site-publication-2b5893f0555797e8d62fe3092af11fd5b073e256",
+        "reviewer": "site-review-6IoEDCkGAoO5prK7lyRerhZ5x8o_r2CERx0Zv3175Pg",
+        "source_sha256": "bed33282202e4c34639d6813222c3d747787e13cbbd27a24da83c8da2dfe5670",
+        "target_digest": "0761392f3dd34eadd0fa546ac072a052f55e4d04b86993b800ce5d6769c55b3e"
+      },
       "source": {
         "authors": [
           "Daniel Hägele"
@@ -34,7 +58,7 @@
         "revision": "2b5893f0555797e8d62fe3092af11fd5b073e256",
         "sha256": "bed33282202e4c34639d6813222c3d747787e13cbbd27a24da83c8da2dfe5670"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0761392f3dd34eadd0fa546ac072a052f55e4d04b86993b800ce5d6769c55b3e"
     }
   }
