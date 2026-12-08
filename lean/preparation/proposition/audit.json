@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The frozen manuscript explicitly adds d=0 as an equality. Each trace there is a sum over an empty diagonal.",
+      "clause": "domain-and-hypotheses",
+      "conclusion": "The universal statement asserts the lower inequality for each eligible pair at its own dimension.",
+      "definitions": "Matrix (Fin d) (Fin d) ℂ presents the ordinary square complex matrices of dimension d. The two inputs use the same row and column type.",
+      "dependencies": "Uses Mathlib's complex square matrices, finite index type and IsHermitian.",
+      "hypotheses": "H.IsHermitian and K.IsHermitian mean conjugate transpose fixes each matrix. The implication arrows bind both premises before the inequality.",
+      "nonvacuity": "At d=1 every pair of real scalar entries gives Hermitian matrices, and the zero matrices give an eligible pair at every size.",
+      "quantifiers": "For every natural dimension d, the statement quantifies over both matrices and imposes a separate Hermitian premise on each.",
+      "scope_and_credit": "Equation (1) is stated for Hermitian matrices of arbitrary size. Numerals 5 and 4 are fixed by specialization of the two multiplicities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For zero remaining letters the unique suffix is empty and evaluates to the identity. When one multiplicity is zero the recursion repeatedly prefixes the other letter.",
+      "clause": "full-word-set-and-evaluation",
+      "conclusion": "There are exactly binomial(9,4)=126 ordered words. The sum counts each of them once, including distinct words that happen to give equal matrices or equal traces.",
+      "definitions": "True selects A and false B. The recursion partitions by the first letter, then prefixes it to the required shorter words. Prefixes are injective and the two branches are disjoint. bmvEval respects left-to-right factor order.",
+      "dependencies": "Uses Lean lists and ordinary multiplication and identity of square matrices.",
+      "hypotheses": "The recursion for words requires only the prescribed multiplicities. In this target A and B are the exponentials of the Hermitian H and K.",
+      "nonvacuity": "The word with five true letters followed by four false letters occurs in the enumeration, as does its distinct reversal.",
+      "quantifiers": "The same list of words is used for every pair and contains all choices of four second-letter positions among nine.",
+      "scope_and_credit": "Hägele defines the average via the full coefficient S_(n+m,m). Expansion of (A+tB)⁹ gives exactly this fixed set, including separate occurrences for cyclic rotations when the words differ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both sides are zero in dimension zero. Commuting matrices give equality in every dimension because all ordered products coincide with exp(5H+4K).",
+      "clause": "lower-inequality",
+      "conclusion": "The trace of exp(5H+4K) is the lower side of ≤. The arithmetic word mean with divisor 126 is the higher side.",
+      "definitions": "The left side exponentiates the real-scaled sum. The right side substitutes exp H and exp K into the 126-word mean.",
+      "dependencies": "Uses Mathlib matrix trace and the normed algebra exponential. The separate full Lean proof legitimately discharges the inequality.",
+      "hypotheses": "The factors are exponentials of the stated Hermitian matrices, with arbitrary spectra for H and K and arbitrary relative bases.",
+      "nonvacuity": "The one-dimensional choice H=K=0 has trace and word mean both equal to one.",
+      "quantifiers": "For every d and every Hermitian H and K of that dimension, this is one real inequality with fixed multiplicities 5 and 4.",
+      "scope_and_credit": "This concludes the lower side of equation (1). Theorem 1(b) proves d≤2 at these parameters. The other clauses do not cover (5,4) since min(5,4)=4 and 5+4=9. Section 7(iii) discusses earlier bidegrees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension zero the empty index type forces all traces to vanish. The divisor 126 stays positive and independent of d.",
+      "clause": "real-trace-and-zero-dimension",
+      "conclusion": "Reversal permutes the words, making the total trace equal to its conjugate. The left exponential has real trace because it is Hermitian. Thus taking real parts expresses exactly the intended comparison.",
+      "definitions": "Matrix.trace sums the diagonal without a dimension factor. Complex.re is additive and respects division by a real constant.",
+      "dependencies": "Uses properties of Mathlib's matrix exponential, conjugate transpose, trace and complex real part.",
+      "hypotheses": "The two exponential letters are Hermitian, so conjugate transpose reverses the order of the factors. The weighted sum in the left exponential is also Hermitian.",
+      "nonvacuity": "In positive dimension n the identity matrix has trace n. With H=K=0 its appearance in every term confirms ordinary trace normalization.",
+      "quantifiers": "The trace conventions apply to every word and to the exponential of the Hermitian sum for every finite dimension, including zero.",
+      "scope_and_credit": "The real-part expression and the zero-dimensional equality implement the frozen manuscript's stated conventions for the specialization of the general lower side.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9b10ead439b5e88d9c46bad1dfd52543a8cdb9011cfedbe1bb6eddf45829372a",
+  "repository": "lean4human/L4H-20261208-005631-C973-RefinedBMV54AllDimensions",
+  "reviewer_operation": "site-review-6IoEDCkGAoO5prK7lyRerhZ5x8o_r2CERx0Zv3175Pg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen Original statement consists of the same-size Hermitian inputs at every positive dimension, the complete word set and its evaluation, the normalized lower comparison, and the conventions for real trace and dimension zero. These are all represented in the four anchored clauses. The source paragraph identifies the general formula and its proved range. Specializing (Lₙ,ₘ) means setting n=5 and m=4 while preserving the scope in d. The Lean expression instantiates the matrix exponential, ordinary trace, and arithmetic mean, with precisely the zero-dimensional extension already stated in the original. The theorem and remarks are context for provenance. The stronger PSD product bound enters the proof route through Lemma 2.",
+  "source_digest": "bed33282202e4c34639d6813222c3d747787e13cbbd27a24da83c8da2dfe5670",
+  "target_id": "proposition"
+}

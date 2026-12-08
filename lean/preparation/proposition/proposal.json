@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d$ be any positive integer and let $H,K\\in M_d(\\mathbb C)$ be Hermitian.",
+      "id": "domain-and-hypotheses",
+      "lean_fragment": "∀ (d : ℕ) (H K : Matrix (Fin d) (Fin d) ℂ), H.IsHermitian → K.IsHermitian →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal W_{5,4}$ be the set of all $\\binom94=126$ ordered words of length nine with five copies of the first letter and four copies of the second. For each word $w$, write $w(\\exp H,\\exp K)$ for the matrix product in the given order.",
+      "id": "full-word-set-and-evaluation",
+      "lean_fragment": "def bmvWords : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (bmvWords 0 b).map (false :: ·)\n  | a + 1, 0 => (bmvWords a 0).map (true :: ·)\n  | a + 1, b + 1 =>\n    (bmvWords a (b + 1)).map (true :: ·) ++ (bmvWords (a + 1) b).map (false :: ·)\n\n/-- The ordered matrix product specified by a word. -/\ndef bmvEval {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) : List Bool → Matrix (Fin d) (Fin d) ℂ\n  | [] => 1\n  | true :: w => A * bmvEval A B w\n  | false :: w => B * bmvEval A B w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Tr}\\exp(5H+4K)\n\\le \\frac1{126}\\sum_{w\\in\\mathcal W_{5,4}} \\operatorname{Tr} w(\\exp H,\\exp K).",
+      "id": "lower-inequality",
+      "lean_fragment": "(Matrix.trace (NormedSpace.exp ((5 : ℝ) • H + (4 : ℝ) • K))).re ≤\n      bmvWordMean54 (NormedSpace.exp H) (NormedSpace.exp K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\operatorname{Tr}$ is the ordinary, unnormalized trace. Reversing a word conjugates its trace, so the sum of traces is real. The trace on the left is real because $\\exp(5H+4K)$ is Hermitian. The zero-dimensional extension has both traces equal to zero.",
+      "id": "real-trace-and-zero-dimension",
+      "lean_fragment": "noncomputable def bmvWordMean54 {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  ((bmvWords 5 4).map ((Complex.re ∘ Matrix.trace) ∘ bmvEval A B)).sum / 126",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2b5893f0555797e8d62fe3092af11fd5b073e256",
+  "reading": {
+    "en": {
+      "contribution": "This target records the precise (5,4) exponential lower bound in all finite dimensions, with the full list of ordered words and the ordinary trace.",
+      "credit": "Daniel Hägele proposed the general refinement, attributed to him in Open Quantum Problems Problem 40 via R. F. Werner. This target specializes the lower inequality of equation (1) in arXiv:2611.00129v1. Hägele's Theorem 1 covers (5,4) in dimension at most two. The full finite-dimensional product and exponential comparisons are formalized in trureturing at 5946c2135a8058501e3e5253290a7f766ae1443c.",
+      "motivation": "The refined Bessis–Moussa–Villani lower bound extends Golden–Thompson by comparing an average of ordered products with the exponential of a weighted sum. The (5,4) case uses nine factors and exceeds the parameter limits of the source's general-dimension and dimension-three results.",
+      "statement": "Let $d$ be any positive integer and let $H,K\\in M_d(\\mathbb C)$ be Hermitian. Let $\\mathcal W_{5,4}$ be the set of all $\\binom94=126$ ordered words of length nine with five copies of the first letter and four copies of the second. For each word $w$, write $w(\\exp H,\\exp K)$ for the matrix product in the given order. Prove\n\n$$\n\\operatorname{Tr}\\exp(5H+4K)\n\\le \\frac1{126}\\sum_{w\\in\\mathcal W_{5,4}} \\operatorname{Tr} w(\\exp H,\\exp K).\n$$\n\nHere $\\operatorname{Tr}$ is the ordinary, unnormalized trace. Reversing a word conjugates its trace, so the sum of traces is real. The trace on the left is real because $\\exp(5H+4K)$ is Hermitian. The zero-dimensional extension has both traces equal to zero.",
+      "title": "The refined Bessis–Moussa–Villani conjecture at (5,4) in all finite dimensions"
+    },
+    "zh": {
+      "contribution": "本站目标精确记录任意有限维的 (5,4) 指数迹下界，采用通常矩阵迹，并将全部 126 个有序字各计一次。",
+      "credit": "一般精化由 Daniel Hägele 提出，Open Quantum Problems 第 40 题注明由 R. F. Werner 转达。本题取 arXiv:2611.00129v1 式 (1) 的下界在 (5,4) 的特例。Hägele 的定理 1 对此参数覆盖至多二维。trureturing 在提交 5946c2135a8058501e3e5253290a7f766ae1443c 中形式化了任意有限维的乘积迹比较与指数迹下界。",
+      "motivation": "精化 Bessis–Moussa–Villani 下界比较有序矩阵乘积的平均迹与加权和的指数迹，将 Golden–Thompson 不等式推广到多因子情形。五个第一因子与四个第二因子的参数超出了原论文任意维情形和三维情形的已证参数范围。",
+      "statement": "设 $d$ 为任意正整数，$H,K\\in M_d(\\mathbb C)$ 为厄米矩阵。令 $\\mathcal W_{5,4}$ 为第一种字母恰出现五次、第二种字母恰出现四次的所有长度九的有序字，共 $\\binom94=126$ 个。记 $w(\\exp H,\\exp K)$ 为按字 $w$ 的顺序相乘所得的矩阵。证明\n\n$$\n\\operatorname{Tr}\\exp(5H+4K)\n\\le \\frac1{126}\\sum_{w\\in\\mathcal W_{5,4}} \\operatorname{Tr} w(\\exp H,\\exp K).\n$$\n\n其中 $\\operatorname{Tr}$ 是通常的非归一化矩阵迹。反转字的顺序使迹取复共轭，因此迹之和为实数。左侧的 $\\exp(5H+4K)$ 为厄米矩阵，故其迹也为实数。扩展到零维时，两侧均为零。",
+      "title": "精化 Bessis–Moussa–Villani 猜想在任意有限维的 (5,4) 下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-005631-C973-RefinedBMV54AllDimensions",
+  "review_scope": {
+    "boundary_cases": "At d=0 the diagonal sums of all matrices over Fin 0 are empty, so the exponential trace and the word mean are both zero. For commuting H and K each word equals exp(5H+4K), giving equality.",
+    "correspondence": {
+      "conclusion": "The real trace of exp(5H+4K) is at most the real arithmetic mean for the 126 words. Reversal sends every word to another counted word and conjugates its trace, so the total trace is real. Taking real parts commutes with the sum and division by 126.",
+      "correspondence": "The coefficient of t⁴ in Tr(A+tB)⁹ enumerates exactly the ordered products selected by the four positions of B. Taking A=exp H and B=exp K gives the exact right side of the Lean comparison. Its left side uses the same exponent and trace as the frozen formula.",
+      "definitions": "Fin d indexes rows and columns over ℂ. NormedSpace.exp is the algebra exponential for square matrices with the L2 operator norm. Matrix.trace is the unnormalized sum of the diagonal. bmvWords prefixes true or false according to the remaining multiplicities, and bmvEval multiplies the selected matrix on the left of the tail product with identity at the empty word. bmvWordMean54 divides the sum of real trace parts by the positive real 126.",
+      "hypotheses": "The two complex matrices are arbitrary of the same size and have their own Hermitian hypotheses. The real-scalar sum 5H+4K is Hermitian, as are its exponential and the exponentials of H and K.",
+      "reviewer": "site-review-6IoEDCkGAoO5prK7lyRerhZ5x8o_r2CERx0Zv3175Pg",
+      "scope": "This is an all-finite-dimension specialization of Hägele’s general lower bound. Theorem 1 covers (5,4) in d≤2. Its any-dimension clause requires min(n,m)≤2 and its d=3 clause requires n+m≤7. Section 7(iii) lists (3,3) and (4,3) for d≥4 and the first omissions (4,4), (5,3), (3,5) for d=3. The attribution of (5,4) comes from specializing the general formula.",
+      "source_statement": "The frozen Original statement instantiates the lower inequality of equation (1) in Daniel Hägele, arXiv:2611.00129v1, §1, p. 2, at n=5 and m=4. The left side is the trace of the exponential of 5H+4K. The right side is the arithmetic mean of the traces of all ordered products with five exp H factors and four exp K factors."
+    },
+    "dependencies": "The frozen Lean proposition imports Mathlib and uses its complex matrix operations, Hermitian predicate, normed algebra exponential and trace. No mathematical inequality is a premise of the frozen statement. The independent proof candidate invokes the separately credited trureturing comparison at commit 5946c2135a8058501e3e5253290a7f766ae1443c.",
+    "domains": "Each d is a natural number and each input is a complex endomorphism of the same d-dimensional space expressed in a basis. Every positive finite matrix size has an instance using Fin d.",
+    "nonvacuity": "For every positive d the pair of zero Hermitian matrices is admitted and both sides equal d. The Lean quantifier also admits noncommuting Hermitian pairs, for example a real diagonal 2×2 matrix with entries 1 and 0 and the real symmetric 2×2 matrix with zero diagonal and off-diagonal entries 1.",
+    "preparer": "site-publication-2b5893f0555797e8d62fe3092af11fd5b073e256",
+    "reviewer": "site-review-6IoEDCkGAoO5prK7lyRerhZ5x8o_r2CERx0Zv3175Pg",
+    "source_sha256": "bed33282202e4c34639d6813222c3d747787e13cbbd27a24da83c8da2dfe5670",
+    "target_digest": "0761392f3dd34eadd0fa546ac072a052f55e4d04b86993b800ce5d6769c55b3e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Hägele"
+    ],
+    "locator": "arXiv:2611.00129v1, §1, p. 2, equation (1), lower inequality (Lₙ,ₘ) at n=5, m=4, and Theorem 1 for the proved range. Lemma 2, p. 3, gives the product-to-exponential implication. §7(iii), p. 8, gives the context of the earliest remaining cases.",
+    "path": "README.md",
+    "prior_credit": "Daniel Hägele proved this bidegree for d ≤ 2 in Theorem 1. At trureturing revision 5946c2135a8058501e3e5253290a7f766ae1443c, RefinedBMV.product_bound54 proves the stronger spectral-power comparison and RefinedBMV.exponential_bound54 proves the full exponential lower bound.",
+    "revision": "2b5893f0555797e8d62fe3092af11fd5b073e256",
+    "sha256": "bed33282202e4c34639d6813222c3d747787e13cbbd27a24da83c8da2dfe5670"
+  },
+  "source_digest": "bed33282202e4c34639d6813222c3d747787e13cbbd27a24da83c8da2dfe5670",
+  "sources": {
+    "README.md": {
+      "sha256": "bed33282202e4c34639d6813222c3d747787e13cbbd27a24da83c8da2dfe5670"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix.Norms.L2Operator\n\n/-- Words in two letters with the indicated multiplicities. The first letter is\nrepresented by `true` and the second by `false`. -/\ndef bmvWords : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (bmvWords 0 b).map (false :: ·)\n  | a + 1, 0 => (bmvWords a 0).map (true :: ·)\n  | a + 1, b + 1 =>\n    (bmvWords a (b + 1)).map (true :: ·) ++ (bmvWords (a + 1) b).map (false :: ·)\n\n/-- The ordered matrix product specified by a word. -/\ndef bmvEval {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) : List Bool → Matrix (Fin d) (Fin d) ℂ\n  | [] => 1\n  | true :: w => A * bmvEval A B w\n  | false :: w => B * bmvEval A B w\n\n/-- The arithmetic mean of the real parts of the 126 traces. For Hermitian\nletters, reversal makes the mean of the complex traces real. -/\nnoncomputable def bmvWordMean54 {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  ((bmvWords 5 4).map ((Complex.re ∘ Matrix.trace) ∘ bmvEval A B)).sum / 126\n\n/-- Equation (1), lower inequality at (5,4), in all finite dimensions. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (H K : Matrix (Fin d) (Fin d) ℂ), H.IsHermitian → K.IsHermitian →\n    (Matrix.trace (NormedSpace.exp ((5 : ℝ) • H + (4 : ℝ) • K))).re ≤\n      bmvWordMean54 (NormedSpace.exp H) (NormedSpace.exp K)\n",
+    "state": "preparing",
+    "target_digest": "0761392f3dd34eadd0fa546ac072a052f55e4d04b86993b800ce5d6769c55b3e"
+  },
+  "target_id": "proposition"
+}
